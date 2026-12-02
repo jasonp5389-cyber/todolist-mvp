@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101b2c" />
+    <meta name="description" content="日常清單：簡單、專注的待辦事項管理工具。" />
+    <title>日常清單 · Daily</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="應用程式資訊">
+        <a class="brand" href="./" aria-label="Daily 日常清單首頁"><span class="brand-icon" aria-hidden="true">✓</span><span>daily<span class="brand-period">.</span></span></a>
+        <div class="sidebar-section">你的工作空間</div>
+        <div class="nav-current"><span aria-hidden="true">☷</span> 日常清單 <span id="sidebar-count" class="nav-count">0</span></div>
+        <div class="sidebar-note"><div class="note-art" aria-hidden="true">✦</div><h2>一次專注一件事。</h2><p>把想做的事寫下來，<br />為重要的事留點空間。</p></div>
+        <div class="local-note"><span aria-hidden="true">▣</span><div>保存在此瀏覽器<small>你的清單，隨時接著做</small></div></div>
+      </aside>
+      <main>
+        <header class="topbar"><span>個人工作空間 <span class="breadcrumb-divider">/</span> <strong>日常清單</strong></span><span class="workspace-badge">個人版</span></header>
+        <div class="content">
+          <section class="page-heading"><div><p class="eyebrow" id="today-label"></p><h1>讓每一天，<span>更有條理。</span></h1><p class="subtitle">從一件小事開始，把計畫慢慢變成完成。</p></div><div class="heading-art" aria-hidden="true"><span>✓</span><i></i><b>✦</b></div></section>
+          <div id="storage-warning" class="warning" role="status" hidden></div>
+          <section class="stats" aria-label="任務統計">
+            <div class="stat"><span class="stat-icon mint" aria-hidden="true">☷</span><div><span class="stat-label">所有任務</span><strong id="total-count">0</strong></div></div>
+            <div class="stat"><span class="stat-icon blue" aria-hidden="true">◷</span><div><span class="stat-label">待完成</span><strong id="active-count">0</strong></div></div>
+            <div class="stat"><span class="stat-icon violet" aria-hidden="true">✓</span><div><span class="stat-label">已完成</span><strong id="completed-count">0</strong></div><span id="progress-label" class="progress-label">0%</span></div>
+          </section>
+          <section class="composer-card" aria-labelledby="composer-title">
+            <h2 id="composer-title">下一件想完成的事？</h2>
+            <form id="add-form">
+              <label class="sr-only" for="task-title">新增任務內容</label>
+              <div class="task-input-wrap"><span aria-hidden="true">＋</span><input id="task-title" name="title" maxlength="160" placeholder="寫下一個任務，開始行動…" autocomplete="off" required /></div>
+              <div class="composer-options"><div class="field"><label for="task-priority">優先順序</label><select id="task-priority" name="priority"><option value="normal">一般</option><option value="high">優先處理</option><option value="low">不急</option></select></div><div class="field"><label for="task-date">到期日</label><input type="date" id="task-date" name="dueDate" max="9999-12-31" /></div><button class="button-primary" type="submit"><span aria-hidden="true">＋</span> 新增任務</button></div>
+              <p id="form-error" class="form-error" role="alert" hidden></p>
+            </form>
+          </section>
+          <section class="tasks-card" aria-labelledby="list-title">
+            <div class="list-heading"><h2 id="list-title">我的任務 <span id="list-count">0</span></h2><button id="clear-completed" class="button-text" type="button" disabled>清除已完成</button></div>
+            <div class="list-toolbar"><div class="filters" role="group" aria-label="篩選任務"><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="active" aria-pressed="false">待完成</button><button type="button" data-filter="completed" aria-pressed="false">已完成</button></div><label class="search-wrap"><span aria-hidden="true">⌕</span><span class="sr-only">搜尋任務</span><input id="search" type="search" placeholder="搜尋任務" autocomplete="off" /></label></div>
+            <ul id="task-list" class="task-list"></ul>
+            <div id="empty-state" class="empty-state"><span class="empty-icon" aria-hidden="true">✓</span><h3 id="empty-title">為今天，寫下第一個計畫</h3><p id="empty-description">無論大小，每一件完成的事都值得記錄。</p></div>
+            <footer class="list-footer"><span id="remaining-label">準備好開始新的一天</span><span>一小步，也是一種前進。</span></footer>
+          </section>
+          <p class="page-footer">留點空間給生活，讓 daily 幫你記住待辦。</p>
+        </div>
+      </main>
+    </div>
+    <dialog id="edit-dialog" aria-labelledby="edit-heading"><form id="edit-form"><div class="dialog-heading"><h2 id="edit-heading">編輯任務</h2><button id="close-edit" type="button" class="icon-button" aria-label="關閉編輯">×</button></div><label for="edit-title">任務內容</label><input id="edit-title" maxlength="160" required autocomplete="off" /><div class="dialog-fields"><div class="field"><label for="edit-priority">優先順序</label><select id="edit-priority"><option value="normal">一般</option><option value="high">優先處理</option><option value="low">不急</option></select></div><div class="field"><label for="edit-date">到期日</label><input id="edit-date" type="date" max="9999-12-31" /></div></div><p id="edit-error" class="form-error" role="alert" hidden></p><div class="dialog-actions"><button id="cancel-edit" type="button" class="button-secondary">取消</button><button type="submit" class="button-primary">儲存變更</button></div></form></dialog>
+    <div id="toast" class="toast" role="status" hidden><span id="toast-message"></span><button id="undo-button" type="button" hidden>復原</button></div>
+  </body>
+</html>
