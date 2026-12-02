@@ -118,7 +118,25 @@ function render() {
   $('#empty-description').textContent = searching ? '試試其他關鍵字，或切換上方的任務篩選。' : '無論大小，每一件完成的事都值得記錄。';
 }
 
-$('#today-label').textContent = new Intl.DateTimeFormat('zh-TW', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' }).format(new Date());
+const todayFormat = new Intl.DateTimeFormat('zh-TW', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
+const clockFormat = new Intl.DateTimeFormat('zh-TW', { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+let clockDay = '';
+function tickClock() {
+  const now = new Date();
+  const clock = $('#clock-time');
+  clock.textContent = clockFormat.format(now);
+  clock.dateTime = now.toISOString();
+  // Keep the heading date correct when the page stays open past midnight.
+  const day = localDateKey(now);
+  if (day !== clockDay) {
+    const dayChanged = clockDay !== '';
+    clockDay = day;
+    $('#today-label').textContent = todayFormat.format(now);
+    if (dayChanged) render(); // refresh overdue labels
+  }
+  setTimeout(tickClock, 1000 - now.getMilliseconds());
+}
+tickClock();
 
 $('#add-form').addEventListener('submit', event => {
   event.preventDefault();
